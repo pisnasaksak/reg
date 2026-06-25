@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pis na Saksak Manus — Cooperative Registry</title>
+<meta name="description" content="Official Cooperative Society Registry for Manus Province, Papua New Guinea.">
+<meta property="og:title" content="Pis na Saksak Manus Cooperative Registry">
+<meta property="og:description" content="Official registry of cooperative societies across all 12 LLGs and 131 wards of Manus Province, PNG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #2D5A27; --forest-light: #3d7a34; --forest-dark: #1e3d1a;
+  --ocean: #1A4C73; --ocean-light: #2563a0; --ocean-dark: #0f2e47;
+  --gold: #C59B67; --gold-light: #d4ae82;
+  --cream: #F9F6EE; --cream-dark: #ede8d8;
+  --text-dark: #1a1a1a; --text-mid: #4a4a4a; --text-light: #7a7a7a;
+  --border: #ddd8cc; --white: #ffffff;
+  --danger: #8B2020; --danger-light: #fdf0f0;
+  --success: #1e5c1e; --success-light: #edf7ed;
+  --warning: #7a4e10; --warning-light: #fef8ec;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; font-size: 14px; line-height: 1.6; }
+
+.topbar { background: var(--forest-dark); color: white; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-md); }
+.topbar-brand { display: flex; align-items: center; gap: 12px; }
+.brand-seal { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; color: var(--forest-dark); flex-shrink: 0; border: 2px solid rgba(255,255,255,0.2); }
+.brand-text strong { display: block; font-size: 14px; font-weight: 700; }
+.brand-text small { font-size: 10px; opacity: 0.7; font-weight: 400; letter-spacing: 0.5px; text-transform: uppercase; }
+.topbar-meta { font-size: 11px; opacity: 0.6; text-align: right; line-height: 1.4; }
+
+.tab-nav { background: var(--white); border-bottom: 2px solid var(--border); display: flex; padding: 0 24px; box-shadow: var(--shadow-sm); }
+.tab-btn { padding: 14px 20px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--text-light); background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; display: flex; align-items: center; gap: 7px; transition: color 0.15s, border-color 0.15s; }
+.tab-btn:hover { color: var(--ocean); }
+.tab-btn.active { color: var(--ocean); border-bottom-color: var(--ocean); }
+.tab-btn svg { width: 16px; height: 16px; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.search-hero { background: linear-gradient(160deg, var(--ocean-dark) 0%, var(--ocean) 45%, var(--forest) 100%); padding: 40px 24px 36px; color: white; text-align: center; position: relative; overflow: hidden; }
+.search-hero::before { content:''; position:absolute; top:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:rgba(197,155,103,0.12); pointer-events:none; }
+.hero-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px; font-weight: 600; }
+.hero-title { font-family: 'Lora', serif; font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+.hero-sub { font-size: 13px; opacity: 0.75; margin-bottom: 24px; }
+.search-box { display: flex; gap: 8px; max-width: 700px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+.search-box input, .search-box select { padding: 11px 16px; border-radius: var(--radius-md); border: none; font-family: 'Montserrat', sans-serif; font-size: 13px; background: rgba(255,255,255,0.95); color: var(--text-dark); outline: none; }
+.search-box input { flex: 1; min-width: 220px; }
+.search-box select { min-width: 140px; }
+.btn-search-hero { padding: 11px 22px; background: var(--gold); color: var(--forest-dark); border: none; border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+.btn-search-hero:hover { background: var(--gold-light); }
+
+.stats-band { background: var(--white); border-bottom: 1px solid var(--border); padding: 16px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 16px; }
+.stat-item { text-align: center; }
+.stat-num { font-size: 24px; font-weight: 700; color: var(--ocean); line-height: 1; font-family: 'Lora', serif; }
+.stat-lbl { font-size: 10px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+
+.pub-body { max-width: 800px; margin: 0 auto; padding: 24px 20px; }
+.results-count { font-size: 12px; color: var(--text-light); font-weight: 500; margin-bottom: 16px; }
+
+.coop-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 12px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s; }
+.coop-card:hover { border-color: var(--ocean); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.coop-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.coop-card-name { font-weight: 700; font-size: 15px; color: var(--text-dark); line-height: 1.3; }
+.coop-card-location { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+.badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.3px; text-transform: uppercase; }
+.badge-active   { background: var(--success-light); color: var(--success); border: 1px solid #b8ddb8; }
+.badge-pending  { background: var(--warning-light); color: var(--warning); border: 1px solid #f0d090; }
+.badge-suspended{ background: var(--danger-light);  color: var(--danger);  border: 1px solid #f0b8b8; }
+.badge-t1 { background: #deeaf7; color: #1a4c73; border: 1px solid #b0cce6; }
+.badge-t2 { background: #eeedf9; color: #534ab7; border: 1px solid #c8c5e8; }
+.badge-t3 { background: #e1f5ee; color: #0f6e56; border: 1px solid #a0d9c4; }
+.badge-starlink { background: #fff8e7; color: #7a5800; border: 1px solid #f0d890; font-size: 9px; }
+.coop-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+.meta-item { font-size: 11px; color: var(--text-light); display: flex; align-items: center; gap: 4px; }
+.commodities-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.commodity-chip { font-size: 10px; background: var(--cream-dark); color: var(--text-mid); padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+
+.detail-overlay { display: none; position: fixed; inset: 0; background: rgba(10,20,30,0.55); z-index: 200; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(2px); }
+.detail-overlay.open { display: flex; }
+.detail-modal { background: var(--white); border-radius: var(--radius-xl); width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: slideUp 0.2s ease; }
+@keyframes slideUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.detail-header { background: linear-gradient(135deg, var(--ocean-dark), var(--ocean)); color: white; padding: 22px 24px 18px; border-radius: var(--radius-xl) var(--radius-xl) 0 0; position: sticky; top: 0; }
+.detail-header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.detail-title { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.detail-close { background: rgba(255,255,255,0.15); border: none; color: white; border-radius: 50%; width: 30px; height: 30px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.detail-close:hover { background: rgba(255,255,255,0.25); }
+.detail-body { padding: 22px 24px; }
+.detail-section { margin-bottom: 20px; }
+.detail-section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--ocean); font-weight: 700; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.detail-field label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-light); margin-bottom: 3px; font-weight: 600; }
+.detail-field span { font-size: 13px; color: var(--text-dark); font-weight: 500; display: block; }
+.detail-field.full { grid-column: span 2; }
+.detail-notes { background: var(--cream); border-radius: var(--radius-md); padding: 12px 14px; font-size: 13px; color: var(--text-mid); line-height: 1.6; font-style: italic; }
+
+.admin-wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px; }
+.login-wrap { max-width: 400px; margin: 40px auto; }
+.login-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 36px 30px; box-shadow: var(--shadow-md); }
+.login-icon { width: 56px; height: 56px; background: var(--forest); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: white; }
+.login-icon svg { width: 26px; height: 26px; }
+.login-card h3 { text-align: center; font-family: 'Lora', serif; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.login-card p { text-align: center; font-size: 12px; color: var(--text-light); margin-bottom: 24px; }
+.form-field { margin-bottom: 14px; }
+.form-field label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: var(--text-mid); margin-bottom: 5px; text-transform: uppercase; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--text-dark); background: var(--white); outline: none; transition: border-color 0.15s; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--ocean); }
+.form-field textarea { resize: vertical; min-height: 90px; }
+.btn-primary { width: 100%; padding: 12px; background: var(--forest); color: white; border: none; border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+.btn-primary:hover { background: var(--forest-light); }
+.err-msg { font-size: 12px; color: var(--danger); margin-top: 8px; text-align: center; display: none; background: var(--danger-light); padding: 8px 12px; border-radius: var(--radius-sm); }
+
+.admin-user-bar { background: var(--ocean-dark); color: white; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.admin-user-bar span { opacity: 0.8; }
+.btn-logout { padding: 5px 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius-sm); color: white; font-size: 11px; font-weight: 600; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+.btn-logout:hover { background: rgba(255,255,255,0.2); }
+
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+.admin-topbar h2 { font-family: 'Lora', serif; font-size: 20px; font-weight: 600; }
+.btn-add { padding: 9px 16px; background: var(--forest); color: white; border: none; border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.15s; }
+.btn-add:hover { background: var(--forest-light); }
+
+.filter-bar { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.filter-bar input { flex: 1; min-width: 180px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--text-dark); background: var(--cream); outline: none; }
+.filter-bar input:focus { border-color: var(--ocean); background: var(--white); }
+.filter-bar select { padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 12px; color: var(--text-dark); background: var(--cream); outline: none; }
+
+.table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.admin-table th { text-align: left; padding: 10px 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-light); font-weight: 700; background: var(--cream); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.admin-table td { padding: 11px 12px; border-bottom: 1px solid #f0ede5; color: var(--text-dark); vertical-align: middle; }
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table tbody tr:hover td { background: #fafaf8; }
+.td-name { font-weight: 600; max-width: 200px; line-height: 1.35; }
+.btn-edit { padding: 4px 10px; background: var(--ocean); color: white; border: none; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; cursor: pointer; margin-right: 4px; }
+.btn-edit:hover { background: var(--ocean-light); }
+.btn-del { padding: 4px 10px; background: #fff0f0; color: var(--danger); border: 1px solid #f0c0c0; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; cursor: pointer; }
+.btn-del:hover { background: var(--danger); color: white; }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; }
+.empty-state strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--text-mid); }
+
+.form-overlay { display: none; position: fixed; inset: 0; background: rgba(10,20,30,0.55); z-index: 300; align-items: flex-start; justify-content: center; padding: 20px; overflow-y: auto; backdrop-filter: blur(2px); }
+.form-overlay.open { display: flex; }
+.form-modal { background: var(--white); border-radius: var(--radius-xl); width: 100%; max-width: 640px; margin: auto; box-shadow: var(--shadow-lg); animation: slideUp 0.2s ease; }
+.form-header { background: var(--forest-dark); color: white; padding: 20px 24px; border-radius: var(--radius-xl) var(--radius-xl) 0 0; display: flex; justify-content: space-between; align-items: center; }
+.form-header h3 { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; }
+.form-body { padding: 22px 24px; }
+.form-section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--ocean); font-weight: 700; margin: 16px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.form-section-title:first-child { margin-top: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; padding: 16px 24px 22px; border-top: 1px solid var(--border); }
+.btn-cancel { padding: 10px 20px; background: none; border: 1px solid var(--border); border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 13px; cursor: pointer; color: var(--text-mid); }
+.btn-save { padding: 10px 24px; background: var(--forest); color: white; border: none; border-radius: var(--radius-md); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+.btn-save:hover { background: var(--forest-light); }
+.checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.checkbox-row input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--forest); }
+.checkbox-row label { font-size: 13px; color: var(--text-mid); cursor: pointer; font-weight: 500; }
+
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--forest-dark); color: white; padding: 12px 20px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; z-index: 999; display: none; box-shadow: var(--shadow-lg); animation: slideUp 0.2s ease; }
+.toast.show { display: block; }
+.toast.err { background: var(--danger); }
+.spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--ocean); border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-state { text-align: center; padding: 40px; color: var(--text-light); font-size: 13px; }
+
+@media (max-width: 600px) {
+  .topbar { padding: 0 14px; }
+  .search-hero { padding: 28px 16px 24px; }
+  .hero-title { font-size: 20px; }
+  .pub-body, .admin-wrap { padding: 16px 12px; }
+  .detail-grid, .form-row { grid-template-columns: 1fr; }
+  .detail-field.full { grid-column: span 1; }
+  .filter-bar { flex-direction: column; }
+  .stats-band { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     CONFIGURATION — only edit these two lines
+     Get values from: supabase.com → Project Settings → API
+     ═══════════════════════════════════════════════════ -->
+<script>
+const SUPABASE_URL  = 'https://wmnzfhymosbmooaedbpr.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_secret_Gs7pM5rNswGlOOn2lHqYWw_MCoKGwWh';
+</script>
+<!-- ═══════════════════════════════════════════════════ -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<div class="toast" id="toast"></div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-seal">PNS</div>
+    <div class="brand-text">
+      <strong>Pis na Saksak Manus</strong>
+      <small>Cooperative Registry System</small>
+    </div>
+  </div>
+  <div class="topbar-meta">COSO No. 14141<br>Co-operative Societies Act 1985</div>
+</header>
+
+<!-- TABS -->
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="switchTab('public')" role="tab">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    Public Registry Search
+  </button>
+  <button class="tab-btn" onclick="switchTab('admin')" role="tab">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Admin Portal
+  </button>
+</nav>
+
+<!-- ══════════════ PUBLIC PANEL ══════════════ -->
+<div class="panel active" id="panel-public">
+  <div class="search-hero">
+    <div class="hero-label">Official Registry — Manus Province, Papua New Guinea</div>
+    <h1 class="hero-title">Cooperative Society Registry</h1>
+    <p class="hero-sub">Search all registered cooperative societies across the 12 LLGs and 131 wards of Manus Province</p>
+    <div class="search-box">
+      <input type="text" id="pub-search" placeholder="Name, COSO No., LLG, ward, chairperson…" oninput="renderPublic()">
+      <select id="pub-tier" onchange="renderPublic()">
+        <option value="">All Tiers</option>
+        <option value="Tier 1 - Apex">Tier 1 — Apex</option>
+        <option value="Tier 2 - LLG">Tier 2 — LLG</option>
+        <option value="Tier 3 - Ward">Tier 3 — Ward</option>
+      </select>
+      <select id="pub-llg" onchange="renderPublic()">
+        <option value="">All LLGs</option>
+      </select>
+      <button class="btn-search-hero" onclick="renderPublic()">Search</button>
+    </div>
+  </div>
+
+  <div class="stats-band">
+    <div class="stat-item"><div class="stat-num" id="s-total">—</div><div class="stat-lbl">Total Societies</div></div>
+    <div class="stat-item"><div class="stat-num" id="s-active">—</div><div class="stat-lbl">Active</div></div>
+    <div class="stat-item"><div class="stat-num" id="s-t1">—</div><div class="stat-lbl">Tier 1 Apex</div></div>
+    <div class="stat-item"><div class="stat-num" id="s-t2">—</div><div class="stat-lbl">Tier 2 LLG</div></div>
+    <div class="stat-item"><div class="stat-num" id="s-t3">—</div><div class="stat-lbl">Tier 3 Ward</div></div>
+    <div class="stat-item"><div class="stat-num" id="s-starlink">—</div><div class="stat-lbl">Starlink Connected</div></div>
+  </div>
+
+  <div class="pub-body">
+    <div class="results-count" id="results-count">Loading…</div>
+    <div id="pub-results"><div class="loading-state"><span class="spinner"></span><br><br>Loading registry…</div></div>
+  </div>
+</div>
+
+<!-- ══════════════ ADMIN PANEL ══════════════ -->
+<div class="panel" id="panel-admin">
+  <div id="login-screen">
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Admin Portal</h3>
+        <p>Sign in with your registered admin account<br>Pis na Saksak Manus Cooperative Registry</p>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="manus@pisnasaksak.org" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="err-msg" id="login-err">Incorrect email or password. Please try again.</div>
+        <button class="btn-primary" id="login-btn" onclick="doLogin()">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-screen" style="display:none;">
+    <div class="admin-user-bar">
+      <span>Signed in as <strong id="admin-email-display"></strong></span>
+      <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+    </div>
+    <div class="admin-wrap">
+      <div class="admin-topbar">
+        <h2>Cooperative Management</h2>
+        <button class="btn-add" onclick="openForm(null)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Cooperative
+        </button>
+      </div>
+
+      <div class="stats-band" style="border-radius:var(--radius-lg);border:1px solid var(--border);margin-bottom:20px;" id="admin-stats"></div>
+
+      <div class="filter-bar">
+        <input type="text" id="adm-search" placeholder="Search by name, COSO No., LLG, chairperson…" oninput="renderAdmin()">
+        <select id="adm-tier" onchange="renderAdmin()">
+          <option value="">All Tiers</option>
+          <option value="Tier 1 - Apex">Tier 1 — Apex</option>
+          <option value="Tier 2 - LLG">Tier 2 — LLG</option>
+          <option value="Tier 3 - Ward">Tier 3 — Ward</option>
+        </select>
+        <select id="adm-llg" onchange="renderAdmin()">
+          <option value="">All LLGs</option>
+        </select>
+        <select id="adm-status" onchange="renderAdmin()">
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+          <option value="Suspended">Suspended</option>
+        </select>
+      </div>
+
+      <div class="table-wrap" style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Society Name</th><th>COSO No.</th><th>Tier</th><th>LLG</th>
+              <th>Ward</th><th>Registered</th><th>Chairperson</th><th>Members</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="detail-overlay" id="detail-overlay" onclick="if(event.target===this)closeDetail()">
+  <div class="detail-modal" role="dialog" aria-modal="true">
+    <div class="detail-header">
+      <div class="detail-header-top">
+        <div class="detail-title" id="dv-name"></div>
+        <button class="detail-close" onclick="closeDetail()">✕</button>
+      </div>
+      <div id="dv-badges" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+    <div class="detail-body" id="dv-body"></div>
+  </div>
+</div>
+
+<!-- FORM MODAL -->
+<div class="form-overlay" id="form-overlay" onclick="if(event.target===this)closeForm()">
+  <div class="form-modal" role="dialog" aria-modal="true">
+    <div class="form-header">
+      <h3 id="form-title">Add Cooperative Society</h3>
+      <button class="detail-close" onclick="closeForm()">✕</button>
+    </div>
+    <div class="form-body">
+      <div class="form-section-title">Registration Details</div>
+      <div class="form-row">
+        <div class="form-field" style="grid-column:span 2">
+          <label>Society Name *</label>
+          <input type="text" id="f-name" placeholder="Full registered name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>COSO No.</label><input type="text" id="f-coso" placeholder="e.g. 14142"></div>
+        <div class="form-field"><label>Registration Date</label><input type="date" id="f-date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Tier *</label>
+          <select id="f-tier">
+            <option value="Tier 1 - Apex">Tier 1 — Apex</option>
+            <option value="Tier 2 - LLG">Tier 2 — LLG</option>
+            <option value="Tier 3 - Ward" selected>Tier 3 — Ward</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Status *</label>
+          <select id="f-status">
+            <option value="Active">Active</option>
+            <option value="Pending" selected>Pending</option>
+            <option value="Suspended">Suspended</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">Location</div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>LLG</label>
+          <select id="f-llg"><option value="">Select LLG…</option></select>
+        </div>
+        <div class="form-field"><label>Ward No.</label><input type="text" id="f-ward" placeholder="e.g. Ward 5"></div>
+      </div>
+      <div class="form-field"><label>Location / Village Address</label><input type="text" id="f-location" placeholder="Village, Area, Manus Province"></div>
+      <div class="form-row">
+        <div class="form-field"><label>Latitude (GPS)</label><input type="number" id="f-lat" step="0.000001" placeholder="-2.034"></div>
+        <div class="form-field"><label>Longitude (GPS)</label><input type="number" id="f-lng" step="0.000001" placeholder="147.271"></div>
+      </div>
+
+      <div class="form-section-title">Leadership & Contact</div>
+      <div class="form-row">
+        <div class="form-field"><label>Chairperson</label><input type="text" id="f-chair" placeholder="Full name"></div>
+        <div class="form-field"><label>Secretary</label><input type="text" id="f-sec" placeholder="Full name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Contact Phone</label><input type="tel" id="f-phone" placeholder="+675 XXXX XXXX"></div>
+        <div class="form-field"><label>Contact Email</label><input type="email" id="f-email" placeholder="contact@example.com"></div>
+      </div>
+
+      <div class="form-section-title">Operations</div>
+      <div class="form-row">
+        <div class="form-field"><label>Member Count</label><input type="number" id="f-members" min="0" placeholder="0"></div>
+        <div class="form-field"><label>Bank Account No.</label><input type="text" id="f-bank" placeholder="BSP / Kina Bank account"></div>
+      </div>
+      <div class="form-field"><label>Commodities (comma-separated)</label><input type="text" id="f-commodities" placeholder="e.g. Fish, Sago, Copra, Cocoa, Vanilla"></div>
+      <div class="form-field">
+        <div class="checkbox-row">
+          <input type="checkbox" id="f-starlink">
+          <label for="f-starlink">Starlink Internet Connected</label>
+        </div>
+      </div>
+      <div class="form-field"><label>Notes</label><textarea id="f-notes" placeholder="Additional information…"></textarea></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="closeForm()">Cancel</button>
+      <button class="btn-save" id="btn-save" onclick="saveRecord()">Save Record</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let db       = [];
+let llgList  = [];
+let editingId = null;
+let currentUser = null;
+
+// ── TIER HELPERS ─────────────────────────────────────────
+const TIERS = ['Tier 1 - Apex','Tier 2 - LLG','Tier 3 - Ward'];
+
+function tierBadge(t) {
+  const cls = t==='Tier 1 - Apex'?'badge-t1':t==='Tier 2 - LLG'?'badge-t2':'badge-t3';
+  const lbl = t==='Tier 1 - Apex'?'Tier 1 — Apex':t==='Tier 2 - LLG'?'Tier 2 — LLG':'Tier 3 — Ward';
+  return `<span class="badge ${cls}">${lbl}</span>`;
+}
+function statusBadge(s) {
+  const cls = s==='Active'?'badge-active':s==='Pending'?'badge-pending':'badge-suspended';
+  return `<span class="badge ${cls}">${s}</span>`;
+}
+function fmtDate(d) {
+  if (!d) return '—';
+  const p=d.split('-'), m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${parseInt(p[2])} ${m[parseInt(p[1])-1]} ${p[0]}`;
+}
+function toArray(v) {
+  if (Array.isArray(v)) return v;
+  if (!v) return [];
+  return v.split(',').map(s=>s.trim()).filter(Boolean);
+}
+function toast(msg, err=false) {
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className='toast show'+(err?' err':'');
+  setTimeout(()=>el.className='toast', 3200);
+}
+
+// ── POPULATE LLG DROPDOWNS FROM DB ───────────────────────
+function populateLLGDropdowns() {
+  const opts = '<option value="">All LLGs</option>' +
+    llgList.map(l=>`<option value="${l.llg_name}">${l.llg_name}</option>`).join('');
+  const formOpts = '<option value="">Select LLG…</option>' +
+    llgList.map(l=>`<option value="${l.llg_name}">${l.llg_name}</option>`).join('');
+
+  document.getElementById('pub-llg').innerHTML  = opts;
+  document.getElementById('adm-llg').innerHTML  = opts;
+  document.getElementById('f-llg').innerHTML    = formOpts;
+}
+
+// ── INIT ─────────────────────────────────────────────────
+(async function init() {
+  const { data: { session } } = await _supabase.auth.getSession();
+  if (session) { currentUser = session.user; }
+
+  // Load LLGs first for dropdowns
+  const { data: llgs } = await _supabase.from('llgs').select('llg_name').order('id');
+  if (llgs) { llgList = llgs; populateLLGDropdowns(); }
+
+  await loadData();
+  renderPublic();
+  if (currentUser) showAdminDashboard();
+})();
+
+async function loadData() {
+  const { data, error } = await _supabase.from('cooperatives').select('*').order('id');
+  if (!error && data) db = data;
+}
+
+// ── AUTH ─────────────────────────────────────────────────
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const btn   = document.getElementById('login-btn');
+  const err   = document.getElementById('login-err');
+  err.style.display='none'; btn.textContent='Signing in…'; btn.disabled=true;
+
+  const { data, error } = await _supabase.auth.signInWithPassword({ email, password: pass });
+  if (error) {
+    err.textContent='Incorrect email or password. Please try again.';
+    err.style.display='block'; btn.textContent='Sign In'; btn.disabled=false;
+    return;
+  }
+  currentUser = data.user;
+  await loadData();
+  showAdminDashboard();
+  btn.textContent='Sign In'; btn.disabled=false;
+}
+
+async function doLogout() {
+  await _supabase.auth.signOut();
+  currentUser=null;
+  document.getElementById('admin-screen').style.display='none';
+  document.getElementById('login-screen').style.display='block';
+  document.getElementById('login-pass').value='';
+  document.getElementById('login-err').style.display='none';
+}
+
+function showAdminDashboard() {
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('admin-screen').style.display='block';
+  document.getElementById('admin-email-display').textContent=currentUser?.email||'';
+  // Set saved LLG value in form dropdown
+  populateLLGDropdowns();
+  renderAdmin();
+}
+
+// ── TABS ─────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>
+    b.classList.toggle('active',(tab==='public'&&i===0)||(tab==='admin'&&i===1)));
+  document.getElementById('panel-public').classList.toggle('active',tab==='public');
+  document.getElementById('panel-admin').classList.toggle('active',tab==='admin');
+}
+
+// ── PUBLIC ────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('s-total').textContent   = db.length;
+  document.getElementById('s-active').textContent  = db.filter(r=>r.status==='Active').length;
+  document.getElementById('s-t1').textContent      = db.filter(r=>r.tier==='Tier 1 - Apex').length;
+  document.getElementById('s-t2').textContent      = db.filter(r=>r.tier==='Tier 2 - LLG').length;
+  document.getElementById('s-t3').textContent      = db.filter(r=>r.tier==='Tier 3 - Ward').length;
+  document.getElementById('s-starlink').textContent= db.filter(r=>r.starlink_connected).length;
+}
+
+function renderPublic() {
+  updateStats();
+  const q    = (document.getElementById('pub-search').value||'').toLowerCase();
+  const tier = document.getElementById('pub-tier').value;
+  const llg  = document.getElementById('pub-llg').value;
+
+  const f = db.filter(r => {
+    const cmds = toArray(r.commodities).join(' ').toLowerCase();
+    const hit = !q ||
+      (r.name||'').toLowerCase().includes(q) ||
+      (r.coso_no||'').includes(q) ||
+      (r.llg||'').toLowerCase().includes(q) ||
+      (r.ward||'').toLowerCase().includes(q) ||
+      (r.chairperson||'').toLowerCase().includes(q) ||
+      (r.location_address||'').toLowerCase().includes(q) ||
+      cmds.includes(q);
+    return hit && (!tier||r.tier===tier) && (!llg||r.llg===llg);
+  });
+
+  document.getElementById('results-count').textContent =
+    f.length+' cooperative societ'+(f.length!==1?'ies':'y')+' found';
+
+  const wrap = document.getElementById('pub-results');
+  if (!f.length) { wrap.innerHTML=`<div class="empty-state"><strong>No results found</strong>Try adjusting your search or filters.</div>`; return; }
+  wrap.innerHTML = f.map(r => {
+    const cmds = toArray(r.commodities);
+    return `
+    <div class="coop-card" onclick="openDetail(${r.id})">
+      <div class="coop-card-top">
+        <div>
+          <div class="coop-card-name">${r.name}</div>
+          <div class="coop-card-location">${r.llg||'Manus Province'}${r.ward?', '+r.ward:''}</div>
+        </div>
+        <div class="badges">
+          ${statusBadge(r.status)} ${tierBadge(r.tier)}
+          ${r.starlink_connected?'<span class="badge badge-starlink">★ Starlink</span>':''}
+        </div>
+      </div>
+      <div class="coop-meta">
+        ${r.coso_no?`<span class="meta-item">📋 COSO No. ${r.coso_no}</span>`:''}
+        ${r.registration_date?`<span class="meta-item">📅 ${fmtDate(r.registration_date)}</span>`:''}
+        ${r.chairperson?`<span class="meta-item">👤 ${r.chairperson}</span>`:''}
+        ${r.member_count?`<span class="meta-item">👥 ${r.member_count} members</span>`:''}
+      </div>
+      ${cmds.length?`<div class="commodities-row">${cmds.map(c=>`<span class="commodity-chip">${c}</span>`).join('')}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function openDetail(id) {
+  const r = db.find(x=>x.id===id); if (!r) return;
+  document.getElementById('dv-name').textContent = r.name;
+  document.getElementById('dv-badges').innerHTML =
+    statusBadge(r.status)+tierBadge(r.tier)+
+    (r.starlink_connected?'<span class="badge badge-starlink">★ Starlink Connected</span>':'');
+  const cmds = toArray(r.commodities);
+  document.getElementById('dv-body').innerHTML = `
+    <div class="detail-section">
+      <div class="detail-section-title">Registration Details</div>
+      <div class="detail-grid">
+        <div class="detail-field"><label>COSO No.</label><span>${r.coso_no||'—'}</span></div>
+        <div class="detail-field"><label>Registration Date</label><span>${fmtDate(r.registration_date)}</span></div>
+        <div class="detail-field"><label>Tier</label><span>${r.tier}</span></div>
+        <div class="detail-field"><label>Status</label><span>${r.status}</span></div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title">Location</div>
+      <div class="detail-grid">
+        <div class="detail-field"><label>LLG</label><span>${r.llg||'—'}</span></div>
+        <div class="detail-field"><label>Ward</label><span>${r.ward||'—'}</span></div>
+        <div class="detail-field full"><label>Address</label><span>${r.location_address||'—'}</span></div>
+        ${r.latitude?`<div class="detail-field"><label>GPS Latitude</label><span>${r.latitude}</span></div>`:''}
+        ${r.longitude?`<div class="detail-field"><label>GPS Longitude</label><span>${r.longitude}</span></div>`:''}
+      </div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title">Leadership & Contact</div>
+      <div class="detail-grid">
+        <div class="detail-field"><label>Chairperson</label><span>${r.chairperson||'—'}</span></div>
+        <div class="detail-field"><label>Secretary</label><span>${r.secretary||'—'}</span></div>
+        ${r.contact_phone?`<div class="detail-field"><label>Phone</label><span>${r.contact_phone}</span></div>`:''}
+        ${r.contact_email?`<div class="detail-field"><label>Email</label><span>${r.contact_email}</span></div>`:''}
+      </div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title">Operations</div>
+      <div class="detail-grid">
+        ${r.member_count?`<div class="detail-field"><label>Member Count</label><span>${r.member_count}</span></div>`:''}
+        ${r.bank_account?`<div class="detail-field"><label>Bank Account</label><span>${r.bank_account}</span></div>`:''}
+        ${cmds.length?`<div class="detail-field full"><label>Commodities</label><span>${cmds.join(', ')}</span></div>`:''}
+      </div>
+    </div>
+    ${r.notes?`<div class="detail-section"><div class="detail-section-title">Notes</div><div class="detail-notes">${r.notes}</div></div>`:''}
+  `;
+  document.getElementById('detail-overlay').classList.add('open');
+}
+function closeDetail() { document.getElementById('detail-overlay').classList.remove('open'); }
+
+// ── ADMIN ─────────────────────────────────────────────────
+function renderAdmin() {
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="stat-item"><div class="stat-num">${db.length}</div><div class="stat-lbl">Total</div></div>
+    <div class="stat-item"><div class="stat-num">${db.filter(r=>r.status==='Active').length}</div><div class="stat-lbl">Active</div></div>
+    <div class="stat-item"><div class="stat-num">${db.filter(r=>r.status==='Pending').length}</div><div class="stat-lbl">Pending</div></div>
+    <div class="stat-item"><div class="stat-num">${db.filter(r=>r.tier==='Tier 1 - Apex').length}</div><div class="stat-lbl">Tier 1</div></div>
+    <div class="stat-item"><div class="stat-num">${db.filter(r=>r.tier==='Tier 2 - LLG').length}</div><div class="stat-lbl">Tier 2</div></div>
+    <div class="stat-item"><div class="stat-num">${db.filter(r=>r.tier==='Tier 3 - Ward').length}</div><div class="stat-lbl">Tier 3</div></div>
+    <div class="stat-item"><div class="stat-num">${db.filter(r=>r.starlink_connected).length}</div><div class="stat-lbl">Starlink</div></div>
+  `;
+  const q      = (document.getElementById('adm-search').value||'').toLowerCase();
+  const tier   = document.getElementById('adm-tier').value;
+  const llg    = document.getElementById('adm-llg').value;
+  const status = document.getElementById('adm-status').value;
+  const f = db.filter(r=>
+    (!q||(r.name||'').toLowerCase().includes(q)||(r.coso_no||'').includes(q)||(r.llg||'').toLowerCase().includes(q)||(r.chairperson||'').toLowerCase().includes(q))&&
+    (!tier||r.tier===tier)&&(!llg||r.llg===llg)&&(!status||r.status===status)
+  );
+  const tbody = document.getElementById('admin-tbody');
+  if (!f.length) { tbody.innerHTML=`<tr><td colspan="10"><div class="empty-state"><strong>No records found</strong>Adjust filters or add a cooperative.</div></td></tr>`; return; }
+  tbody.innerHTML = f.map(r=>`
+    <tr>
+      <td class="td-name">${r.name}</td>
+      <td>${r.coso_no||'—'}</td>
+      <td>${tierBadge(r.tier)}</td>
+      <td style="font-size:11px;max-width:130px;">${r.llg||'—'}</td>
+      <td>${r.ward||'—'}</td>
+      <td style="font-size:11px;">${fmtDate(r.registration_date)}</td>
+      <td>${r.chairperson||'—'}</td>
+      <td>${r.member_count||'—'}</td>
+      <td>${statusBadge(r.status)}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn-edit" onclick="openForm(${r.id})">Edit</button>
+        <button class="btn-del" onclick="deleteRecord(${r.id})">Del</button>
+      </td>
+    </tr>`).join('');
+}
+
+function openForm(id) {
+  editingId=id;
+  document.getElementById('form-title').textContent=id?'Edit Cooperative Society':'Add Cooperative Society';
+  const r=id?db.find(x=>x.id===id):null;
+  document.getElementById('f-name').value       = r?.name||'';
+  document.getElementById('f-coso').value       = r?.coso_no||'';
+  document.getElementById('f-tier').value       = r?.tier||'Tier 3 - Ward';
+  document.getElementById('f-status').value     = r?.status||'Pending';
+  document.getElementById('f-llg').value        = r?.llg||'';
+  document.getElementById('f-ward').value       = r?.ward||'';
+  document.getElementById('f-date').value       = r?.registration_date||'';
+  document.getElementById('f-chair').value      = r?.chairperson||'';
+  document.getElementById('f-sec').value        = r?.secretary||'';
+  document.getElementById('f-phone').value      = r?.contact_phone||'';
+  document.getElementById('f-email').value      = r?.contact_email||'';
+  document.getElementById('f-location').value   = r?.location_address||'';
+  document.getElementById('f-lat').value        = r?.latitude||'';
+  document.getElementById('f-lng').value        = r?.longitude||'';
+  document.getElementById('f-members').value    = r?.member_count||'';
+  document.getElementById('f-commodities').value= toArray(r?.commodities).join(', ');
+  document.getElementById('f-bank').value       = r?.bank_account||'';
+  document.getElementById('f-starlink').checked = r?.starlink_connected||false;
+  document.getElementById('f-notes').value      = r?.notes||'';
+  document.getElementById('form-overlay').classList.add('open');
+}
+function closeForm() { document.getElementById('form-overlay').classList.remove('open'); editingId=null; }
+
+async function saveRecord() {
+  const name=document.getElementById('f-name').value.trim();
+  if (!name) { toast('Society name is required.',true); return; }
+  const btn=document.getElementById('btn-save');
+  btn.textContent='Saving…'; btn.disabled=true;
+  const data={
+    name,
+    coso_no:          document.getElementById('f-coso').value.trim(),
+    tier:             document.getElementById('f-tier').value,
+    status:           document.getElementById('f-status').value,
+    llg:              document.getElementById('f-llg').value,
+    ward:             document.getElementById('f-ward').value.trim(),
+    registration_date:document.getElementById('f-date').value||null,
+    chairperson:      document.getElementById('f-chair').value.trim(),
+    secretary:        document.getElementById('f-sec').value.trim(),
+    contact_phone:    document.getElementById('f-phone').value.trim(),
+    contact_email:    document.getElementById('f-email').value.trim(),
+    location_address: document.getElementById('f-location').value.trim(),
+    latitude:         parseFloat(document.getElementById('f-lat').value)||null,
+    longitude:        parseFloat(document.getElementById('f-lng').value)||null,
+    member_count:     parseInt(document.getElementById('f-members').value)||null,
+    commodities:      toArray(document.getElementById('f-commodities').value),
+    bank_account:     document.getElementById('f-bank').value.trim(),
+    starlink_connected:document.getElementById('f-starlink').checked,
+    notes:            document.getElementById('f-notes').value.trim()
+  };
+  try {
+    if (editingId) {
+      const {error}=await _supabase.from('cooperatives').update(data).eq('id',editingId);
+      if (error) throw error;
+    } else {
+      const {error}=await _supabase.from('cooperatives').insert(data);
+      if (error) throw error;
+    }
+    await loadData(); closeForm(); renderAdmin(); renderPublic();
+    toast(editingId?'Record updated successfully.':'Cooperative added successfully.');
+  } catch(e) { toast('Save failed: '+e.message,true); }
+  btn.textContent='Save Record'; btn.disabled=false;
+}
+
+async function deleteRecord(id) {
+  const r=db.find(x=>x.id===id);
+  if (!confirm(`Delete "${r?.name}"?\n\nThis cannot be undone.`)) return;
+  const {error}=await _supabase.from('cooperatives').delete().eq('id',id);
+  if (error) { toast('Delete failed: '+error.message,true); return; }
+  await loadData(); renderAdmin(); renderPublic();
+  toast('Record deleted.');
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){closeDetail();closeForm();} });
+</script>
+</body>
+</html>
